@@ -1,0 +1,105 @@
+version: "3.1"
+
+intents:
+  - greet
+  - book_ticket
+  - inform
+  - affirm
+  - cancel_booking
+  - bot_challenge
+
+entities:
+  - movie_name
+  - show_time
+  - tickets_count
+  - seat_no
+  - payment_method
+  - pin
+
+slots:
+  movie_name:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: movie_name
+
+  show_time:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: show_time
+
+  tickets_count:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: tickets_count
+
+  seat_no:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: seat_no
+
+  payment_method:
+    type: text
+    mappings:
+      - type: from_text
+
+  pin:
+    type: text
+    mappings:
+      - type: from_text
+
+  amount:
+    type: any
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "Hey! How can I help you regarding movie booking?"
+
+  utter_bot_challenge:
+    - text: "I am a bot, powered by Rasa."
+
+  utter_ask_movie_name:
+    - text: "Which movie would you like to watch?"
+
+  utter_ask_show_time:
+    - text: "What time show do you prefer?"
+
+  utter_ask_tickets_count:
+    - text: "How many tickets do you need?"
+
+  utter_ask_seat_no:
+    - text: "Please select seat numbers (example: A1 A2)"
+
+  utter_ask_payment_method:
+    - text: "Which payment method do you want to use?"
+
+  utter_ask_pin:
+    - text: "Please enter your payment PIN."
+
+  utter_show_amount:
+    - text: "Total amount is ₹{amount}. Do you want to proceed to payment?"
+
+  utter_cancel_success:
+    - text: "❌ Your booking is cancelled. Refund will be credited within 2 days."
+
+forms:
+  ticket_form:
+    required_slots:
+      - movie_name
+      - show_time
+      - tickets_count
+      - seat_no
+
+  payment_form:
+    required_slots:
+      - payment_method
+      - pin
+
+actions:
+  - action_calculate_amount
+  - action_process_payment

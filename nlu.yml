@@ -1,0 +1,32 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+
+- intent: book_ticket
+  examples: |
+    - book movie tickets
+    - reserve seats
+
+- intent: inform
+  examples: |
+    - [Avatar](movie_name)
+    - [5 PM](show_time)
+    - [2](tickets_count)
+    - [A1 A2](seat_no)
+    - [GPay](payment_method)
+    - [1234](pin)
+
+- intent: affirm
+  examples: |
+    - yes
+    - ok
+    - proceed
+
+- intent: cancel_booking
+  examples: |
+    - cancel booking

@@ -1,0 +1,25 @@
+version: "3.1"
+
+stories:
+- story: movie booking flow
+  steps:
+  - intent: book_ticket
+
+  - action: ticket_form
+  - active_loop: ticket_form
+
+  - action: ticket_form
+  - active_loop: null
+
+  - action: action_calculate_amount
+  - action: utter_show_amount
+
+  - intent: affirm
+
+  - action: payment_form
+  - active_loop: payment_form
+
+  - action: payment_form
+  - active_loop: null
+
+  - action: action_process_payment

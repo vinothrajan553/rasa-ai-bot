@@ -1,0 +1,21 @@
+# Rasa paths
+.rasa/
+models/
+.rasa_visualizer/
+
+# Python paths
+__pycache__/
+*.py[cod]
+*$py.class
+env/
+venv/
+rasa_env/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Rasa logs
+*.log
+events.db
